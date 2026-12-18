@@ -10,14 +10,15 @@
   <a href="https://cleanyour.tv">项目网站</a> ·
   <a href="PROMPT.md">操作提示词</a> ·
   <a href="examples/README.md">机型清单</a> ·
-  <a href="SHOWCASE.md">社区作品</a>
+  <a href="SHOWCASE.md">社区作品</a> ·
+  <a href="docs_zh_CN/README.md">中文文档</a>
 </p>
 
 # CleanYourTV 中文使用指南
 
 通过局域网连接 Android TV 或 Google TV，停用不需要的预装应用、广告和遥测服务，并在兼容设备上安装简洁的原生桌面。无需 root、刷机或 USB 数据线；清理工具采用停用方式，不卸载系统应用，并提供恢复脚本。
 
-本文介绍通用功能和使用方法。不同机型、地区和固件的应用包及限制可能不同，请先核对自己的设备。功能变化以[英文 README](README.md)为准，具体机型记录见[机型清单](examples/README.md)。
+本文介绍通用功能和使用方法。不同机型、地区和固件的应用包及限制可能不同，请先核对自己的设备。功能变化以[英文 README](README.md)为准，具体机型记录见[机型清单](examples/README.md)；更多说明见[中文文档索引](docs_zh_CN/README.md)。
 
 **Samsung、LG、Roku 或其他非 Android 电视？** CleanYourTV 无法在这些电视上运行，但你仍可以用遥控器一步步关闭跟踪功能：[cleanyour.tv/not-android](https://cleanyour.tv/not-android)
 
@@ -59,6 +60,8 @@
 - **主题**：通过配置文件调整颜色、壁纸、快捷栏和列数，无需重新编译。
 - **模块卡片**：其他应用可以提供桌面卡片，需用户同意才会显示。
 
+完整说明见[桌面指南](docs_zh_CN/launcher.md)（[英文原版](docs/launcher.md)），各可选开关见[开关说明](docs_zh_CN/switches.md)（[英文原版](docs/switches.md)）。
+
 ![应用聚焦效果](docs/focus-2-up-netflix.png)
 
 ### 在电视上调整设置
@@ -91,7 +94,7 @@
 - 对已经在首页的应用按确定，可打开应用；长按可打开操作菜单，添加或移除首页快捷方式，也可查看应用信息。
 - 从首页移除不会卸载应用。相关选择在重启、应用更新及推送或重置主题后保留。
 
-详见[应用库说明](docs/app-library.md)。
+详见[应用库说明](docs_zh_CN/app-library.md)（[英文原版](docs/app-library.md)）。
 
 ## 支持哪些设备
 
@@ -217,9 +220,11 @@ TV_HOST=192.168.1.50 tools/theme.sh --reset
 
 应用可声明自己的卡片名称、说明和环境色。桌面会询问是否显示，默认保持隐藏，并按应用签名及卡片名称保存选择。在桌面「设置」按钮上长按确定，选择模块卡片菜单即可管理。
 
-开发说明见 [`docs/modules.md`](docs/modules.md)，接口约定见 [`docs/specs/card.md`](docs/specs/card.md)。
+开发说明见 [`docs_zh_CN/modules.md`](docs_zh_CN/modules.md)（[英文原版](docs/modules.md)），接口约定见 [`docs/specs/card.md`](docs/specs/card.md)。
 
 ## 恢复原始桌面和应用
+
+完整说明见[恢复指南](docs_zh_CN/restore.md)（[英文原版](docs/restore.md)）。
 
 `tools/disable.sh` 在停用前记录列表内各应用的状态（启用、已停用或未安装）、当时的默认 HOME 和三项系统动画缩放设置。它还会记录当时拥有 HOME 的包，但不会保存完整应用列表或全部系统设置。记录位于电脑的 `~/.cleanyourtv/`，按电视和列表分别保存。重复运行同一列表不会覆盖最初记录；新增列表项会补充记录。
 
@@ -251,17 +256,19 @@ TV_HOST=192.168.1.50 tools/restore.sh "examples/你的机型/debloat.txt" com.go
 
 ## 常见问题
 
+更长的解答见[常见问题详解](docs_zh_CN/faq.md)（[英文原版](docs/faq.md)）。
+
 **会刷机或删除系统应用吗？**
 
 不会。清理通过停用应用实现，但停用系统依赖仍可能造成故障，因此需要按机型核对、分批处理，并保留恢复路径。
 
 **系统更新和应用更新会受影响吗？**
 
-部分停用列表包含系统更新服务，需要重新启用后才能接收固件更新。常用流媒体应用仍可通过保留的应用商店更新；具体取决于设备和所用列表。
+部分停用列表包含系统更新服务，需要重新启用后才能接收固件更新。常用流媒体应用仍可通过保留的应用商店更新；具体取决于设备和所用列表。更新后的处理见[固件更新之后](docs_zh_CN/firmware-updates.md)（[英文原版](docs/firmware-updates.md)）。
 
 **能远程帮助其他人操作吗？**
 
-可以通过私有 Tailscale 网络连接，详见[远程操作说明](docs/REMOTE.md)。不要在路由器上将 ADB 端口暴露到互联网。
+可以通过私有 Tailscale 网络连接，详见[远程操作说明](docs_zh_CN/REMOTE.md)（[英文原版](docs/REMOTE.md)）。不要在路由器上将 ADB 端口暴露到互联网。
 
 **完成后要关闭调试吗？**
 
